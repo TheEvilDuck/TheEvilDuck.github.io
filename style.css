@@ -108,10 +108,10 @@ footer .duck{width:108px}
 .topics summary:focus-visible{outline:2px solid var(--detail);outline-offset:-2px}
 .topics p{margin:0 0 16px;max-width:76ch}
 .topics p:last-child{margin-bottom:28px}
-#performance strong{display:inline;margin:0;font:inherit;font-weight:bold;letter-spacing:inherit;color:var(--ink)}
-#optimization{margin:0 0 20px;padding-left:22px}
-#optimization li::marker{color:var(--accent)}
-#optimization li p{margin:0 0 12px}
+#performance strong,#race-rules strong{display:inline;margin:0;font:inherit;font-weight:bold;letter-spacing:inherit;color:var(--ink)}
+#optimization,#race-rules ul{margin:0 0 20px;padding-left:22px}
+#optimization li::marker,#race-rules li::marker{color:var(--accent)}
+#optimization li p,#race-rules li p{margin:0 0 12px}
 .project-status{margin:40px 0 24px;font-size:16px}
 @media(max-width:900px){.project-hero h1{font-size:min(16vw,86px)}}
 @media(max-width:650px){
