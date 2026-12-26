@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car runner — Евгений Пеньков</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="index.html#top">
+<img class="duck" src="media/ducks/02-stare.svg" alt="">TheEvilDuck</a>
+<nav><a href="index.html#projects">Проекты</a><a href="index.html#about">Обо мне</a><a href="#contacts">Контакты</a></nav>
+</div></header>
+<main class="wrap" id="top">
+<section class="hero project-hero">
+<div>
+<div class="role"><span></span> Unity / C# · Яндекс Игры</div>
+<h1>Car runner<span>.</span></h1>
+</div>
+<div>
+<p>Car runner — аркадная гонка на время для Яндекс Игр. Игрок проходит ворота, меняющие оставшееся время, и заезжает в гаражи, чтобы сменить автомобиль.</p>
+<p>После прекращения участия инициатора проекта и художника мы со вторым программистом довели игру до релиза вдвоём. Я отвечал за дальнейшее развитие игры, архитектуру и организацию работы.</p>
+<p class="credit">Командный проект · 2024</p>
+</div>
+</section>
+<div class="project-tabs" aria-label="Работа над игрой">
+  <a id="tab-work" href="#work">Мой вклад</a>
+  <a id="tab-cases" href="#cases">Интересные кейсы</a>
+  <a id="tab-stack" href="#stack">Стек</a>
+  <img class="duck" src="media/ducks/08-laptop.svg" alt="">
+</div>
+<section class="topics" id="work" aria-labelledby="tab-work">
+  <details id="organization">
+    <summary>Организация разработки</summary>
+    <p>Вёл таск-трекер, ставил задачи и ориентировочные сроки, проводил приёмку и код-ревью. Мы обсуждали решения со вторым программистом, а я отвечал за план доведения игры до релиза.</p>
+  </details>
+  <details id="architecture">
+    <summary>Архитектура игры</summary>
+    <p>Определял архитектуру проекта и реализовал собственный DI-контейнер. Общие зависимости собирались в корневом контексте, зависимости конкретной сцены — в дочернем. Игровой процесс разделил на состояния подготовки, гонки, победы и поражения.</p>
+  </details>
+  <details id="gameplay">
+    <summary>Игровые механики и прогрессия</summary>
+    <p>Разрабатывал игровые механики, включая ворота времени, смену автомобилей в гаражах, паузу и обработку падения с трассы. Определял прогрессию и открытие новых уровней.</p>
+  </details>
+  <details id="ui">
+    <summary>Интерфейс и UI-анимации</summary>
+    <p>Разрабатывал интерфейс и собственный фреймворк UI-анимаций. Отдельные анимации можно было настраивать по времени и кривой, объединять в последовательности с задержками и циклами.</p>
+  </details>
+  <details id="platform">
+    <summary>SDK и браузерная отладка</summary>
+    <p>Разрабатывал логику взаимодействия игры с SDK Яндекс Игр и исправлял ошибки Web-сборки. Проверял сценарии рекламы и лидерборда в браузерном билде, поскольку редакторские заглушки не воспроизводили поведение платформы.</p>
+  </details>
+  <details id="content">
+    <summary>Физика автомобилей и левелдизайн</summary>
+    <p>Дорабатывал поведение автомобилей и игровые ассеты. Участвовал в создании уровней и определял принципы их построения.</p>
+  </details>
+</section>
+<section class="topics" id="cases" aria-labelledby="tab-cases" tabindex="0">
+  <details id="leaderboards">
+    <summary>Сервис лидербордов</summary>
+    <p>SDK Яндекс Игр ограничивал частоту обращений к лидербордам, а в игре загрузка таблиц и сохранение результатов могли происходить одновременно. Из-за одновременной записи времени и монет рекорды не сохранялись.</p>
+    <p>Я реализовал сервис, через который игровые системы получали таблицы и сохраняли результаты. Он кэшировал загруженные данные, исключал повторные запросы той же таблицы и позволял асинхронно дождаться ответа.</p>
+    <p>Для загрузок и сохранений работали отдельные очереди. Загрузки выполнялись не чаще одного раза в 2 секунды, сохранения — в 1,5. Для загрузок также действовал лимит 20 вызовов за 5 минут. После внедрения очереди сохранений я проверил два новых уровня: рекорды успешно сохранялись.</p>
+  </details>
+</section>
+<section class="topics" id="stack" aria-labelledby="tab-stack" tabindex="0">
+  <dl class="tech-stack">
+    <div><dt>Клиент</dt><dd>Unity 2023.2, WebGL</dd></div>
+    <div><dt>Платформа</dt><dd>SDK Яндекс Игр</dd></div>
+    <div><dt>Создание трасс</dt><dd>Road Architect</dd></div>
+  </dl>
+</section>
+<p class="project-status">Игра вышла на Яндекс Играх в 2024 году. Спустя длительное время после прекращения поддержки её удалили с площадки из-за изменения правил; сейчас она недоступна.</p>
+<div class="actions"><a href="index.html#projects">← Все проекты</a><a href="resume.pdf" target="_blank">Резюме PDF ↗</a><a href="https://github.com/TheEvilDuck/CarRunner" target="_blank" rel="noopener">Исходный код ↗</a></div>
+<script src="project.js"></script>
+<footer id="contacts"><h2>Контакты<img class="duck" src="media/ducks/10-mail.svg" alt=""></h2>
+<div class="actions"><a class="primary" href="https://t.me/Sheldone">Telegram ↗</a><a href="mailto:boxheaddyamonag@gmail.com">boxheaddyamonag@gmail.com ↗</a><a href="https://github.com/TheEvilDuck">GitHub ↗</a></div></footer>
+</main>
+</body>
+</html>
