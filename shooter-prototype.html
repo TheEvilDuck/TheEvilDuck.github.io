@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прототип шутера от третьего лица — Евгений Пеньков</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="index.html#top">
+<img class="duck" src="media/ducks/02-stare.svg" alt="">TheEvilDuck</a>
+<nav><a href="index.html#projects">Проекты</a><a href="index.html#about">Обо мне</a><a href="#contacts">Контакты</a></nav>
+</div></header>
+<main class="wrap" id="top">
+<section class="hero project-hero">
+<div>
+<div class="role"><span></span> Unity / C#</div>
+<h1>Прототип шутера от третьего лица<span>.</span></h1>
+</div>
+<div>
+<p>Шутер для Яндекс Игр, в котором игроку предстояло отбиваться от многочисленных волн противников, перемещаясь по замкнутой многоуровневой карте.</p>
+<p>Вместе с основным разработчиком довёл игру до играбельного прототипа. Моей задачей было подготовить игровые механики, на основе которых можно было создавать уровни и наполнять игру контентом.</p>
+<p class="credit">Независимый проект · Апрель — июль 2024</p>
+</div>
+</section>
+<div class="project-tabs" aria-label="Работа над игрой">
+  <a id="tab-work" href="#work">Мой вклад</a>
+  <img class="duck" src="media/ducks/08-laptop.svg" alt="">
+</div>
+<section class="topics" id="work" aria-labelledby="tab-work">
+  <details id="enemy-ai">
+    <summary>ИИ противников</summary>
+    <p>Разработал ИИ для нескольких типов противников на основе Behaviour Trees. Расширил существующую систему универсальными узлами действий и условий. Реализовал блуждание противников с помощью Wander Steering.</p>
+  </details>
+  <details id="enemy-navigation">
+    <summary>Навигация противников</summary>
+    <p>Реализовал навигацию на основе Unity NavMesh. В зависимости от стоимости маршрута противники могли идти по спуску или спрыгивать вслед за игроком. Добавил пересчёт пути на случай, если противники столкнут друг друга с платформы.</p>
+  </details>
+  <details id="aiming">
+    <summary>Прицеливание и процедурная анимация</summary>
+    <p>Реализовал прицеливание персонажа с помощью Unity Animation Rigging. Настроил IK рук с учётом особенностей каждого оружия, повороты головы и корпуса. Экспериментировал с совмещением анимаций из Blender и процедурной анимации для естественного движения персонажа при прицеливании.</p>
+  </details>
+  <details id="gameplay">
+    <summary>Геймплей</summary>
+    <p>Реализовал спаун противников и настройку их характеристик в зависимости от уровня. Добавил отталкивание при попаданиях и возможность опробовать усиления перед покупкой.</p>
+  </details>
+  <details id="inventory">
+    <summary>Инвентарь и магазин</summary>
+    <p>Реализовал инвентарь с локальным сохранением и продажу предметов торговцу. Расширил функциональность магазина оружия, добавив покупку и выбор усилений.</p>
+  </details>
+</section>
+<div class="actions"><a href="index.html#projects">← Все проекты</a><a href="resume.pdf" target="_blank">Резюме PDF ↗</a></div>
+<script src="project.js"></script>
+<footer id="contacts"><h2>Контакты<img class="duck" src="media/ducks/10-mail.svg" alt=""></h2>
+<div class="actions"><a class="primary" href="https://t.me/Sheldone">Telegram ↗</a><a href="mailto:boxheaddyamonag@gmail.com">boxheaddyamonag@gmail.com ↗</a><a href="https://github.com/TheEvilDuck">GitHub ↗</a></div></footer>
+</main>
+</body>
+</html>
