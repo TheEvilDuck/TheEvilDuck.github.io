@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obby Guys: Parkour — Евгений Пеньков</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="index.html#top">
+<img class="duck" src="media/ducks/02-stare.svg" alt="">TheEvilDuck</a>
+<nav><a href="index.html#projects">Проекты</a><a href="index.html#about">Обо мне</a><a href="#contacts">Контакты</a></nav>
+</div></header>
+<main class="wrap" id="top">
+<section class="hero project-hero">
+<div>
+<div class="role"><span></span> Unity / C# · Android</div>
+<h1>Obby Guys<span>.</span></h1>
+<p>Obby Guys: Parkour — мобильная игра, в которой нужно преодолеть полосу препятствий наперегонки с ботами. Трасса генерируется из заранее подготовленных участков, благодаря чему забеги отличаются друг от друга.</p>
+<p>Я самостоятельно разработал клиент на Unity и довёл игру до релиза в Google Play.</p>
+<p class="credit">M.A.D Gaming Inc · Unity-разработчик</p>
+<div class="actions"><a class="primary" href="#work">Мой вклад <b>↓</b></a><a href="#cases">Интересные кейсы <b>↓</b></a></div>
+</div>
+<div class="reel">
+<figure><img class="duck" src="media/ducks/05-peek.svg" alt="">
+<div class="screen"><video playsinline preload="none" poster="media/parkour.jpg" src="media/obby.mp4" aria-label="Пробег по полосе препятствий в Obby Guys"></video>
+<button id="play" aria-label="Смотреть геймплей Obby Guys"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M6 3L27 15 6 27Z" fill="#171717" stroke="#171717" stroke-width="3" stroke-linejoin="round"/></svg></button></div>
+<figcaption><span class="film">▮▮▮</span> Obby Guys · Геймплей <time>00:14</time></figcaption>
+</figure>
+</div>
+</section>
+<div class="project-tabs" aria-label="Работа над игрой">
+  <a id="tab-work" href="#work">Мой вклад</a>
+  <a id="tab-cases" href="#cases">Интересные кейсы</a>
+  <img class="duck" src="media/ducks/08-laptop.svg" alt="">
+</div>
+<section class="topics" id="work" aria-labelledby="tab-work">
+  <details id="client">
+    <summary>Разработка клиента от первых задач до релиза</summary>
+    <p>Команда передавала мне графику и общее описание задач. Я сам выбирал технические решения, писал код и собирал игру в Unity.</p>
+    <p>Архитектуру клиента построил на ООП, а игровые настройки вынес в Google Sheets. Подготовил сотни префабов участков трассы и написал генератор, который собирает из них полосу препятствий.</p>
+    <p>Подготовил Android-сборку и передал её для публикации в Google Play.</p>
+  </details>
+  <details id="movement">
+    <summary>Управление персонажем</summary>
+    <p>Реализовал управление персонажем на основе Character Controller Pro. Логику движения и прыжков построил на машине состояний.</p>
+  </details>
+  <details id="hub-activities">
+    <summary>Хаб между забегами</summary>
+    <p>Между забегами игрок мог исследовать хаб, искать спрятанных персонажей и получать награды за находки.</p>
+    <p>В хабе боты имитировали поведение других игроков. Например, бот мог подойти к магазину и задержаться там, будто выбирая покупку.</p>
+  </details>
+  <details id="collectables">
+    <summary>Система коллектаблов</summary>
+    <p>Разработал общую систему коллектаблов для хаба и паркура. Поддержал ручную расстановку предметов в редакторе Unity и процедурную генерацию на трассах.</p>
+    <p>Логику размещения отделил от логики получения награды. Например, на трассе генератор распределял заданное количество валюты между точками сбора, а при появлении предметов кастомизации система учитывала содержимое инвентаря игрока.</p>
+  </details>
+  <details id="bots">
+    <summary>Боты на трассе и в хабе</summary>
+    <p>Я разработал data-driven систему поведения ботов. В редакторе Unity можно было проложить маршрут и для каждой точки собрать цепочку действий. Там же задавалось, должен ли бот закончить цепочку перед тем, как двигаться дальше.</p>
+    <p>Например, бот мог на ходу дождаться приземления и снова прыгнуть или остановиться на 10 секунд и только потом продолжить путь.</p>
+    <p>Эту систему я использовал и на трассе, и в хабе.</p>
+  </details>
+  <details id="customization">
+    <summary>Кастомизация персонажа</summary>
+    <p>Я разработал систему кастомизации персонажа. В инвентаре игрок мог примерить вещь до покупки и повернуть 3D-модель, чтобы рассмотреть её со всех сторон.</p>
+    <p>Правила совместимости вещей вынес в Google Sheets. Например, если надеть костюм динозавра поверх рюкзака, рюкзак скроется, но останется в экипировке. Когда игрок снимет костюм, рюкзак снова будет виден.</p>
+  </details>
+  <details id="icon-tool">
+    <summary>Генерация иконок предметов</summary>
+    <p>На UI Toolkit написал инструмент, который генерирует иконки для интерфейса из 3D-моделей предметов кастомизации.</p>
+  </details>
+</section>
+<section class="topics" id="cases" aria-labelledby="tab-cases">
+  <details id="hub">
+    <summary>Как оживить хаб, не перегружая телефон</summary>
+    <p>Где бы игрок ни оказался в хабе, рядом с ним должны были быть другие персонажи. Если запустить ботов по всей карте сразу, телефон будет тратить ресурсы и на тех, кто далеко от игрока.</p>
+    <p>Я сгруппировал точки появления ботов по сегментам хаба. Когда игрок переходил в новый сегмент, там начинали появляться боты. Из предыдущего сегмента я выгружал только тех, кто уже был далеко от игрока. Так при пересечении границы ближайшие боты оставались рядом.</p>
+  </details>
+  <details id="icons">
+    <summary>Как подготовить иконки для всего инвентаря</summary>
+    <p>Для каждого предмета я мог подобрать ракурс и сразу увидеть будущую иконку. Положение камеры и поворот модели сохранялись в JSON, поэтому при повторном экспорте выставлять их заново не приходилось.</p>
+    <p>По одной кнопке инструмент рендерил все иконки, называл файлы по ID предметов и импортировал их в Unity как спрайты.</p>
+  </details>
+</section>
+<p class="project-status">6 декабря 2026 года Obby Guys сняли с публикации в Google Play. Причина мне неизвестна.</p>
+<aside class="related">
+<p>Из Obby Guys выросла Goo Party. В ней мы перешли к заранее собранным картам, добавили разные режимы и изменили поведение ботов.</p>
+<a href="goo-party.html">Goo Party →</a>
+</aside>
+<div class="actions"><a href="index.html#projects">← Все проекты</a><a href="resume.pdf" target="_blank">Резюме PDF ↗</a></div>
+<script src="project.js"></script>
+<footer id="contacts"><h2>Контакты<img class="duck" src="media/ducks/10-mail.svg" alt=""></h2>
+<div class="actions"><a class="primary" href="https://t.me/Sheldone">Telegram ↗</a><a href="mailto:boxheaddyamonag@gmail.com">boxheaddyamonag@gmail.com ↗</a><a href="https://github.com/TheEvilDuck">GitHub ↗</a></div></footer>
+</main>
+<script>
+const play=document.querySelector('#play'), video=document.querySelector('video');
+play.onclick=()=>video.play().catch(()=>{video.controls=true;play.hidden=true});
+video.onplay=()=>{play.hidden=true;video.controls=true};
+video.onended=()=>{video.controls=false;play.hidden=false;video.load()};
+</script>
+</body>
+</html>
