@@ -13,12 +13,12 @@
 <main class="wrap" id="top">
 <section class="hero project-hero">
 <div>
-<div class="role"><span></span> Unity / C#</div>
+<div class="role"><span></span> Unity / C# · Яндекс Игры</div>
 <h1>Прототип шутера от третьего лица<span>.</span></h1>
 </div>
 <div>
 <p>Шутер для Яндекс Игр, в котором игроку предстояло отбиваться от многочисленных волн противников, перемещаясь по замкнутой многоуровневой карте.</p>
-<p>Вместе с основным разработчиком довёл игру до играбельного прототипа. Моей задачей было подготовить игровые механики, на основе которых можно было создавать уровни и наполнять игру контентом.</p>
+<p>Вместе с основным разработчиком я довёл игру до играбельного прототипа. Разрабатывал механики, на которых мы могли строить уровни. Например, научил противников преследовать игрока, даже если он спрыгнул с платформы на этаж ниже.</p>
 <p class="credit">Независимый проект · Апрель — июль 2024</p>
 </div>
 </section>
@@ -29,35 +29,37 @@
 </div>
 <section class="topics" id="work" aria-labelledby="tab-work">
   <details id="enemy-ai">
-    <summary>ИИ противников</summary>
+    <summary>ИИ и навигация противников</summary>
     <p>Разработал ИИ для нескольких типов противников на основе Behaviour Trees. Расширил существующую систему универсальными узлами действий и условий. Реализовал блуждание противников с помощью Wander Steering.</p>
-  </details>
-  <details id="enemy-navigation">
-    <summary>Навигация противников</summary>
     <p>Реализовал навигацию на основе Unity NavMesh. В зависимости от стоимости маршрута противники могли идти по спуску или спрыгивать вслед за игроком. Добавил пересчёт пути на случай, если противники столкнут друг друга с платформы.</p>
+    <video controls muted loop playsinline preload="none" src="media/shooter-enemy-ai-v2.mp4" aria-label="Демонстрация ИИ противников"></video>
   </details>
   <details id="aiming">
     <summary>Прицеливание и процедурная анимация</summary>
     <p>Реализовал прицеливание персонажа с помощью Unity Animation Rigging. Настроил IK рук с учётом особенностей каждого оружия, повороты головы и корпуса. Экспериментировал с совмещением анимаций из Blender и процедурной анимации для естественного движения персонажа при прицеливании.</p>
+    <video controls muted loop playsinline preload="none" src="media/shooter-shooting.mp4" aria-label="Демонстрация стрельбы"></video>
   </details>
   <details id="gameplay">
     <summary>Геймплей</summary>
-    <p>Реализовал спаун противников и настройку их характеристик в зависимости от уровня. Добавил отталкивание при попаданиях и возможность опробовать усиления перед покупкой.</p>
+    <p>Реализовал спаун противников. Для каждого типа врагов в инспекторе можно было задать значения характеристик и то, как они менялись с уровнем. Добавил отталкивание при попаданиях и возможность опробовать усиления перед покупкой.</p>
+    <video controls muted loop playsinline preload="none" src="media/shooter-gameplay.mp4" aria-label="Демонстрация геймплея"></video>
   </details>
   <details id="inventory">
     <summary>Инвентарь и магазин</summary>
     <p>Реализовал инвентарь с локальным сохранением и продажу предметов торговцу. Расширил функциональность магазина оружия, добавив покупку и выбор усилений.</p>
+    <video controls muted loop playsinline preload="none" src="media/shooter-ui.mp4" aria-label="Демонстрация интерфейса"></video>
   </details>
 </section>
 <section class="topics" id="stack" aria-labelledby="tab-stack" tabindex="0">
   <dl class="tech-stack">
     <div><dt>Клиент</dt><dd>Unity 2022.3</dd></div>
     <div><dt>Внедрение зависимостей</dt><dd>Zenject</dd></div>
-    <div><dt>Навигация противников</dt><dd>Unity NavMesh</dd></div>
-    <div><dt>Анимация и прицеливание</dt><dd>Unity Animation Rigging, Blender</dd></div>
+    <div><dt>Навигация</dt><dd>Unity NavMesh</dd></div>
+    <div><dt>Анимация</dt><dd>Unity Animation Rigging, Blender</dd></div>
+    <div><dt>Интерфейс</dt><dd>DOTween</dd></div>
   </dl>
 </section>
-<p class="project-status">Моё участие закончилось на этапе играбельного прототипа. Дальше основной разработчик продолжил работу самостоятельно; судьба проекта мне неизвестна.</p>
+<p class="project-status">Моё участие закончилось на этапе играбельного прототипа. Основной разработчик продолжил работу самостоятельно. Что стало с проектом дальше, я не знаю.</p>
 <div class="actions"><a href="index.html#projects">← Все проекты</a><a href="resume.pdf" target="_blank">Резюме PDF ↗</a></div>
 <script src="project.js"></script>
 <footer id="contacts"><h2>Контакты<img class="duck" src="media/ducks/10-mail.svg" alt=""></h2>

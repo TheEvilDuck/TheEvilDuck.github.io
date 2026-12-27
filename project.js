@@ -2,10 +2,19 @@
 const tabList = document.querySelector('.project-tabs');
 const tabs = Array.from(tabList.querySelectorAll('a'));
 const panels = tabs.map(tab => document.querySelector(tab.hash));
+const pausedByTab = new WeakSet();
 
 function selectPanel(active) {
   panels.forEach((panel, index) => {
     panel.hidden = panel !== active;
+    panel.querySelectorAll('details[open] video').forEach(video => {
+      if (panel.hidden && !video.paused) {
+        pausedByTab.add(video);
+        video.pause();
+      } else if (!panel.hidden && pausedByTab.delete(video)) {
+        video.play().catch(() => {});
+      }
+    });
     tabs[index].setAttribute('aria-selected', String(panel === active));
     tabs[index].tabIndex = panel === active ? 0 : -1;
   });
@@ -59,3 +68,35 @@ function restoreSection() {
 selectPanel(panels[0]);
 restoreSection();
 window.addEventListener('hashchange', restoreSection);
+
+document.querySelectorAll('.topics details').forEach(topic => {
+  const videos = topic.querySelectorAll('video');
+  if (!videos.length) return;
+  function syncTopicVideos() {
+    videos.forEach(video => {
+      if (topic.open && !topic.closest('[hidden]')) video.play().catch(() => {});
+      else video.pause();
+    });
+  }
+  topic.addEventListener('toggle', syncTopicVideos);
+  syncTopicVideos();
+});
+
+const reel = document.querySelector('.reel .screen');
+if (reel) {
+  const button = reel.querySelector('#play');
+  const player = reel.querySelector('video');
+  if (button && player) {
+    const showControls = () => {
+      button.hidden = true;
+      player.controls = true;
+    };
+    button.addEventListener('click', () => player.play().catch(showControls));
+    player.addEventListener('play', showControls);
+    player.addEventListener('ended', () => {
+      player.controls = false;
+      button.hidden = false;
+      player.load();
+    });
+  }
+}
